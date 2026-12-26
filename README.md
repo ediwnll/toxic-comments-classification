@@ -1,7 +1,7 @@
 # Toxic Comment Classification Using BERT
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
-![PyTorch](https://img.shields.io/badge/PyTorch-1.7.1-orange)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.x-orange)
 ![HuggingFace](https://img.shields.io/badge/HuggingFace-Transformers-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -20,8 +20,7 @@
   - [Evaluation Metrics](#evaluation-metrics)
 - [Results](#results)
 - [Future Work](#future-work)
-- [Acknowledgments](#acknowledgments)
-- [Contact](#contact)
+- [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -49,7 +48,7 @@ The project addresses challenges such as class imbalance and real-world deployme
 
 ## Technologies Used
 
-- **Programming Language:** Python 3.8+
+- **Programming Language:** Python 3.11
 - **Libraries:**
   - **Machine Learning:** PyTorch, Hugging Face Transformers
   - **Data Processing:** Pandas, NumPy, NLTK
@@ -66,22 +65,32 @@ The dataset consists of user-generated comments labeled with one or more toxicit
 - **Labels:** Toxicity indicators (`toxic`, `severe_toxic`, etc.).
 
 ### Dataset Source
-- Placeholder for dataset source (e.g., Kaggle Toxic Comment Classification Challenge).
+- [Jigsaw Toxic Comment Classification Challenge](https://www.kaggle.com/competitions/jigsaw-toxic-comment-classification-challenge/data) on Kaggle (requires a Kaggle account).
+
+### Required Files
+These files are not included in the repository. Place them in the project root before running the notebooks:
+
+| File | Source |
+|------|--------|
+| `train.csv`, `test.csv` | Kaggle dataset linked above |
+| `glove.42B.300d.txt` | [GloVe](https://github.com/stanfordnlp/GloVe): the 42B-token, 300d vectors (large download, unzip first) |
+| `en.wiki.bpe.vs200000.model` | [BPEmb English model](https://bpemb.h-its.org/en/) (vocabulary size 200000) |
 
 ---
 
 ## Installation
 
 ### Prerequisites
-- Python 3.8+
+- Python 3.11
 - pip
+- An NVIDIA GPU with CUDA for training (the notebook uses `fp16`)
 
 ### Steps to Install
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/yourusername/toxic-comment-classification.git
-   cd toxic-comment-classification
+   git clone https://github.com/ediwnll/toxic-comments-classification.git
+   cd toxic-comments-classification
    ```
 2. **Set Up a Virtual Environment:**
    ```bash
@@ -92,16 +101,18 @@ The dataset consists of user-generated comments labeled with one or more toxicit
    ```bash
    pip install -r requirements.txt
    ```
+   On Windows, this installs the CPU-only version of PyTorch. To train on a GPU, first install a CUDA build using the [PyTorch install guide](https://pytorch.org/get-started/locally/).
    
 ---
 
 ## Usage
 
 ### Run Data Preprocessing
-- Use toxic-language-dataset.ipynb to clean and preprocess the dataset.
+- Run `toxic-language-dataset.ipynb` to clean the dataset. It creates `train_preprocess.csv` and `test_preprocess.csv`.
 
-### Evaluate the Model
-- Use the evaluation notebook or scripts to assess the model's performance on validation data.
+### Train and Evaluate the Model
+- Run `training_model.ipynb` to fine-tune BERT, save it to `./model`, and report metrics and confusion matrices on the validation split.
+- The trained model is not included in the repository.
 
 ---
 
